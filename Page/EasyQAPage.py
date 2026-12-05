@@ -18,44 +18,42 @@ class EasyQAPage:
         self.SCENARIOS = (By.XPATH, "//button[normalize-space()='Scenarios']")
         self.CREATE_RELASE = (By.XPATH, "//button[normalize-space()='New Release']")
         self.CREATE_TEST_SCENARIO = (By.XPATH, "//button[normalize-space()='Quick Add Scenario']")
+        self.SCENARIO_HEADING = (By.XPATH, "//h3[normalize-space()='Create scenario']")
 
-        self.TITLE_INPUT = (By.XPATH, "//div[.//div[normalize-space()='Project name']]//input")
-        self.DESC_INPUT = (By.XPATH, "//div[.//div[normalize-space()='Description']]//textarea")
+        self.TITLE_INPUT = (By.XPATH, "//*[@role='dialog']//*[normalize-space()='Project name']/following::input[1]")
+        self.DESC_INPUT = (By.XPATH, "//*[@role='dialog']//*[normalize-space()='Description']/following::textarea[1]")
         self.SUBMIT_BTN = (By.XPATH, "//button[normalize-space()='Save']")
-        self.PROJECT_TEXT = (By.XPATH, "(//button[contains(., 'Sentence builder')])[1]")
-        self.RELEASE_TEXT = (By.XPATH, "//*[contains(normalize-space(), 'Sentence builder demo')]")
+        self.NAME_INPUT = (By.XPATH, "//*[@role='dialog']//*[normalize-space()='Name']/following::input[1]")
+        self.VERSION_INPUT = (By.XPATH, "//*[@role='dialog']//*[normalize-space()='Version']/following::input[1]")
+        self.STATUS_INPUT = (By.XPATH, "//*[@role='dialog']//*[normalize-space()='Status']/following::select[1]")
+        self.DATE_INPUT = (By.XPATH, "//*[@role='dialog']//*[normalize-space()='Target date']/following::input[1]")
+        self.REALEASE_DESC_INPUT = (By.XPATH, "//*[@role='dialog']//*[normalize-space()='Description']/following::textarea[1]")
 
-        self.NAME_INPUT = (By.XPATH, "//label[.//span[normalize-space()='Name']]//input")
-        self.VERSION_INPUT = (By.XPATH, "//label[.//span[normalize-space()='Version']]//input")
-        self.STATUS_INPUT = (By.XPATH, "//label[.//span[normalize-space()='Status']]//select")
-        self.DATE_INPUT = (By.XPATH, "//label[.//span[normalize-space()='Target date']]//input")
-        self.REALEASE_DESC_INPUT = (By.XPATH, "//label[.//span[normalize-space()='Description']]//textarea")
-
-        self.SCENARIO_TITLE_INPUT = (By.XPATH, "//label[.//span[normalize-space()='Title']]//input")
-        self.SCENARIO_OWNER_INPUT = (By.XPATH, "//label[.//span[normalize-space()='Owner']]//input")
-        self.SCENARIO_PRIORITY_INPUT = (By.XPATH, "//label[.//span[normalize-space()='Priority']]//select")
-        self.SCENARIO_STATUS_INPUT = (By.XPATH, "//label[.//span[normalize-space()='Status']]//select")
-        self.SCENARIO_RELEASE_INPUT = (By.XPATH, "//label[.//span[normalize-space()='Release']]//select")
-        self.SCENARIO_DESC_INPUT = (By.XPATH, "//label[.//span[normalize-space()='Description']]//textarea")
+        self.SCENARIO_TITLE_INPUT = (By.XPATH, "//*[@role='dialog']//*[normalize-space()='Title']/following::input[1]")
+        self.SCENARIO_OWNER_INPUT = (By.XPATH, "//*[@role='dialog']//*[normalize-space()='Owner']/following::input[1]")
+        self.SCENARIO_PRIORITY_INPUT = (By.XPATH, "//*[@role='dialog']//*[normalize-space()='Priority']/following::select[1]")
+        self.SCENARIO_STATUS_INPUT = (By.XPATH, "//*[@role='dialog']//*[normalize-space()='Status']/following::select[1]")
+        self.SCENARIO_RELEASE_INPUT = (By.XPATH, "//*[@role='dialog']//*[normalize-space()='Release']/following::select[1]")
+        self.SCENARIO_DESC_INPUT = (By.XPATH, "//*[@role='dialog']//*[normalize-space()='Description']/following::textarea[1]")
 
         self.CREATE_TEST_CASE = (By.XPATH, "//button[contains(., 'Quick Add Test Case')]")
         self.TEST_CASE_HEADING = (By.XPATH, "//h3[normalize-space()='Create test case']")
-        self.TEST_CASE_TITLE_INPUT = (By.XPATH, "//label[normalize-space()='Title' or .//span[normalize-space()='Title']]//input")
-        self.TEST_CASE_PRECONDITIONS_INPUT = (By.XPATH, "//label[normalize-space()='Preconditions' or .//span[normalize-space()='Preconditions']]//textarea")
-        self.TEST_CASE_STEPS_INPUT = (By.XPATH, "//label[normalize-space()='Steps' or .//span[normalize-space()='Steps']]//textarea")
-        self.TEST_CASE_EXPECTED_INPUT = (By.XPATH, "//label[normalize-space()='Expected result' or .//span[normalize-space()='Expected result']]//textarea")
-        self.TEST_CASE_PRIORITY_INPUT = (By.XPATH, "//label[normalize-space()='Priority' or .//span[normalize-space()='Priority']]//select")
-        self.TEST_CASE_AUTOMATION_INPUT = (By.XPATH, "//label[normalize-space()='Automation' or .//span[normalize-space()='Automation']]//select")
+        self.TEST_CASE_TITLE_INPUT = (By.XPATH, "//*[@role='dialog']//*[normalize-space()='Title']/following::input[1]")
+        self.TEST_CASE_PRECONDITIONS_INPUT = (By.XPATH, "//*[@role='dialog']//*[normalize-space()='Preconditions']/following::textarea[1]")
+        self.TEST_CASE_STEPS_INPUT = (By.XPATH, "//*[@role='dialog']//*[normalize-space()='Steps']/following::textarea[1]")
+        self.TEST_CASE_EXPECTED_INPUT = (By.XPATH, "//*[@role='dialog']//*[normalize-space()='Expected result']/following::textarea[1]")
+        self.TEST_CASE_PRIORITY_INPUT = (By.XPATH, "//*[@role='dialog']//*[normalize-space()='Priority']/following::select[1]")
+        self.TEST_CASE_AUTOMATION_INPUT = (By.XPATH, "//*[@role='dialog']//*[normalize-space()='Automation']/following::select[1]")
         self.TEST_CASE_SAVE = (By.XPATH, "//button[normalize-space()='Save' and ancestor::*[.//h3[normalize-space()='Create test case']]][last()]")
-        self.TEST_CASE_FORM_SETTLE_SECONDS = 3
+        self.TEST_CASE_FORM_SETTLE_SECONDS = 0.5
 
         self.TEST_RUNS = (By.XPATH, "//button[normalize-space()='Test Runs']")
         self.CREATE_TEST_RUN = (By.XPATH, "//button[normalize-space()='New Test Run']")
         self.TEST_RUN_HEADING = (By.XPATH, "//h3[normalize-space()='Create test run']")
-        self.TEST_RUN_NAME_INPUT = (By.XPATH, "//label[.//span[normalize-space()='Name']]//input")
-        self.TEST_RUN_STATUS_INPUT = (By.XPATH, "//label[.//span[normalize-space()='Status']]//select")
-        self.TEST_RUN_RELEASE_INPUT = (By.XPATH, "//label[.//span[normalize-space()='Release']]//select")
-        self.TEST_RUN_DESC_INPUT = (By.XPATH, "//label[.//span[normalize-space()='Description']]//textarea")
+        self.TEST_RUN_NAME_INPUT = (By.XPATH, "//*[@role='dialog']//*[normalize-space()='Name']/following::input[1]")
+        self.TEST_RUN_STATUS_INPUT = (By.XPATH, "//*[@role='dialog']//*[normalize-space()='Status']/following::select[1]")
+        self.TEST_RUN_RELEASE_INPUT = (By.XPATH, "//*[@role='dialog']//*[normalize-space()='Release']/following::select[1]")
+        self.TEST_RUN_DESC_INPUT = (By.XPATH, "//*[@role='dialog']//*[normalize-space()='Description']/following::textarea[1]")
         self.TEST_RUN_SAVE = (By.XPATH, "//button[normalize-space()='Save' and ancestor::*[.//h3[normalize-space()='Create test run']]][last()]")
 
 
@@ -103,69 +101,44 @@ class EasyQAPage:
     def click_create_project(self):
         self.wait.until(EC.element_to_be_clickable(self.CREATE_BTN)).click()
     
-    def view_sentence_builder_project(self):
-        wait = WebDriverWait(self.driver, 15)
+    def project_button(self, project_name):
+        return (By.XPATH, f"//button[.//*[normalize-space()='{project_name}']]")
 
-        print("Waiting for the Sentence builder project card...")
-        project_element = wait.until(EC.visibility_of_element_located(self.PROJECT_TEXT))
+    def view_project(self, project_name):
+        project_locator = self.project_button(project_name)
+        project_element = self.wait.until(EC.visibility_of_element_located(project_locator))
         self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", project_element)
         time.sleep(0.5)
+        self.wait.until(EC.element_to_be_clickable(project_locator)).click()
 
-        clickable_project = wait.until(EC.element_to_be_clickable(self.PROJECT_TEXT))
-        print(f"Opening project: '{clickable_project.text}'")
-        clickable_project.click()
+    def view_project_releases(self, project_name):
+        self.view_project(project_name)
+        self.wait.until(EC.element_to_be_clickable(self.RELEASE)).click()
+        self.wait.until(EC.element_to_be_clickable(self.CREATE_RELASE)).click()
 
-        print("Opening the Releases tab...")
-        release_tab = wait.until(EC.element_to_be_clickable(self.RELEASE))
-        release_tab.click()
-
-        print("Waiting for the New Release button...")
-        time.sleep(1.0)
-        create_button = wait.until(EC.presence_of_element_located(self.CREATE_RELASE))
-
-        try:
-            wait.until(EC.element_to_be_clickable(create_button)).click()
-            print("Successfully opened the release form.")
-        except Exception:
-            print("Using a direct click fallback for the release form.")
-            self.driver.execute_script("arguments[0].click();", create_button)
-
-    def view_sentence_builder_scenarios(self):
-        print("Waiting for the Sentence builder project card...")
-        project_element = self.wait.until(EC.element_to_be_clickable(self.PROJECT_TEXT))
-        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", project_element)
-        project_element.click()
-
-        print("Opening the Scenarios tab...")
-        scenarios_tab = self.wait.until(EC.element_to_be_clickable(self.SCENARIOS))
-        scenarios_tab.click()
-
-        print("Opening the Create test scenario form...")
-        create_scenario_button = self.wait.until(
-            EC.element_to_be_clickable(self.CREATE_TEST_SCENARIO)
-        )
-        create_scenario_button.click()
-
-    def view_sentence_builder_scenario(self, scenario_title):
-        print(f"Opening scenario: '{scenario_title}'...")
-        project_element = self.wait.until(EC.element_to_be_clickable(self.PROJECT_TEXT))
-        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", project_element)
-        project_element.click()
-
+    def open_scenarios_tab(self, project_name):
+        self.view_project(project_name)
         self.wait.until(EC.element_to_be_clickable(self.SCENARIOS)).click()
-        scenario_button = (By.XPATH, f"//article[.//button[normalize-space()='{scenario_title}']]//button[normalize-space()='{scenario_title}']")
-        self.wait.until(EC.element_to_be_clickable(scenario_button)).click()
 
-    def view_sentence_builder_test_runs(self):
-        print("Opening the Sentence builder project...")
-        project_element = self.wait.until(EC.element_to_be_clickable(self.PROJECT_TEXT))
-        self.driver.execute_script(
-            "arguments[0].scrollIntoView({block: 'center'});",
-            project_element,
-        )
-        project_element.click()
+    def view_project_scenarios(self, project_name):
+        self.open_scenarios_tab(project_name)
+        print("Clicking 'Quick Add Scenario'...")
+        quick_add = self.wait.until(EC.element_to_be_clickable(self.CREATE_TEST_SCENARIO))
+        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", quick_add)
+        quick_add.click()
+        self.wait.until(EC.visibility_of_element_located(self.SCENARIO_HEADING))
 
-        print("Opening the Test Runs tab...")
+    def view_project_scenario(self, project_name, scenario_title):
+        self.open_scenarios_tab(project_name)
+        print(f"Opening scenario: '{scenario_title}'...")
+        scenario_button = (By.XPATH, f"//tr//button[normalize-space()='{scenario_title}']")
+        scenario_element = self.wait.until(EC.element_to_be_clickable(scenario_button))
+        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", scenario_element)
+        scenario_element.click()
+        self.wait.until(EC.visibility_of_element_located(self.CREATE_TEST_CASE))
+
+    def view_project_test_runs(self, project_name):
+        self.view_project(project_name)
         self.wait.until(EC.element_to_be_clickable(self.TEST_RUNS)).click()
 
     def open_create_test_run_form(self):
@@ -227,10 +200,10 @@ class EasyQAPage:
             "arguments[0].scrollIntoView({block: 'center'});",
             element,
         )
-        time.sleep(1)
+        time.sleep(0.2)
         print(f"Clicking test-case field: {locator[1]}")
         element.click()
-        time.sleep(0.3)
+        time.sleep(0.1)
         element.clear()
         element.send_keys(value)
         self.wait.until(lambda driver: element.get_attribute("value") == value)
@@ -248,7 +221,7 @@ class EasyQAPage:
         ):
             select_element = self.wait.until(EC.element_to_be_clickable(locator))
             self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", select_element)
-            time.sleep(1)
+            time.sleep(0.2)
             print(f"Clicking test-case select before choosing: {value}")
             select_element.click()
             Select(select_element).select_by_visible_text(value)
@@ -259,8 +232,9 @@ class EasyQAPage:
         self.wait.until(EC.invisibility_of_element_located(self.TEST_CASE_HEADING))
 
     def get_created_test_case_text(self, title):
-        locator = (By.XPATH, f"//*[self::article or self::div][contains(normalize-space(), '{title}')]")
+        locator = (By.XPATH, f"//tr[.//th[normalize-space()='{title}']]")
         return self.wait.until(EC.visibility_of_element_located(locator)).text
+
     def enter_title(self, title):
         print("Typing project title...")
         self.safe_type(self.TITLE_INPUT, title)
@@ -348,12 +322,15 @@ class EasyQAPage:
         self.hover_and_click(self.SUBMIT_BTN)
         time.sleep(2)
 
-    def get_created_project_text(self):
-        return self.wait.until(EC.visibility_of_element_located(self.PROJECT_TEXT)).text
-    
-    def get_created_project_text(self):
-        return self.wait.until(EC.visibility_of_element_located(self.RELEASE_TEXT)).text
+    def get_created_project_text(self, project_name):
+        return self.wait.until(
+            EC.visibility_of_element_located(self.project_button(project_name))
+        ).text
+
+    def get_created_release_text(self, release_name):
+        locator = (By.XPATH, f"//h3[normalize-space()='{release_name}']")
+        return self.wait.until(EC.visibility_of_element_located(locator)).text
 
     def get_created_scenario_text(self, title):
-        locator = (By.XPATH, f"//article[.//button[normalize-space()='{title}']]")
+        locator = (By.XPATH, f"//tr[.//button[normalize-space()='{title}']]")
         return self.wait.until(EC.visibility_of_element_located(locator)).text

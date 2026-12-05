@@ -1,7 +1,7 @@
 from Page.EasyQAPage import EasyQAPage
 
 
-def test_create_open_app_ui_project(driver):
+def test_create_open_app_ui_scenario(driver, project_name):
     page = EasyQAPage(driver)
 
     target_title = "Open app UI scenario"
@@ -15,7 +15,7 @@ def test_create_open_app_ui_project(driver):
     page.navigate()
 
     # 2. Open the scenario creation form
-    page.view_sentence_builder_scenarios()
+    page.view_project_scenarios(project_name)
 
     # 3. Fill the scenario fields
     page.enter_scenario_title(target_title)

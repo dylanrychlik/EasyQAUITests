@@ -1,7 +1,7 @@
 from Page.EasyQAPage import EasyQAPage
 
 
-def test_create_five_sentence_builder_test_cases(driver):
+def test_create_five_ui_test_cases(driver, project_name):
 	page = EasyQAPage(driver)
 
 	scenario_title = "Open app UI scenario"
@@ -42,7 +42,7 @@ def test_create_five_sentence_builder_test_cases(driver):
 	]
 
 	page.navigate()
-	page.view_sentence_builder_scenario(scenario_title)
+	page.view_project_scenario(project_name, scenario_title)
 
 	for test_case in test_cases:
 		page.create_test_case(**test_case)

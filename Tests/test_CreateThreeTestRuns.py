@@ -1,7 +1,7 @@
 from Page.EasyQAPage import EasyQAPage
 
 
-def test_create_three_sentence_builder_test_runs(driver):
+def test_create_three_ui_test_runs(driver, project_name):
     page = EasyQAPage(driver)
 
     run_description = "Run the five Sentence Builder test cases to validate the app UI, description, word dictionary, sound playback, and scrolling behavior."
@@ -12,7 +12,7 @@ def test_create_three_sentence_builder_test_runs(driver):
     ]
 
     page.navigate()
-    page.view_sentence_builder_test_runs()
+    page.view_project_test_runs(project_name)
 
     for run_name in test_runs:
         page.create_test_run(

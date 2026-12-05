@@ -2,7 +2,7 @@ import pytest
 from selenium.webdriver.support import expected_conditions as EC
 from Page.EasyQAPage import EasyQAPage 
 
-def test_create_sentence_builder_project(driver):
+def test_create_release(driver, project_name):
     Page = EasyQAPage(driver)
     
     target_name = "Sentence builder demo"
@@ -17,7 +17,7 @@ def test_create_sentence_builder_project(driver):
     # 2. Trigger the interaction form popup/view
     
     # 3. Safe fill fields
-    Page.view_sentence_builder_project()
+    Page.view_project_releases(project_name)
 
     Page.enter_name(target_name)
     Page.enter_version(target_version)
@@ -30,5 +30,5 @@ def test_create_sentence_builder_project(driver):
     Page.submit_form()
     
     # 5. UI validation check
-    actual_text = Page.get_created_project_text()
+    actual_text = Page.get_created_release_text(target_name)
     assert target_name in actual_text, f"Project verification failed! Title context text '{target_name}' missing from UI."
