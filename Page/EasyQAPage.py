@@ -231,6 +231,18 @@ class EasyQAPage:
         self.driver.execute_script("arguments[0].click();", save_button)
         self.wait.until(EC.invisibility_of_element_located(self.TEST_CASE_HEADING))
 
+    def get_test_case_count(self):
+        locator = (By.XPATH, "//h4[normalize-space()='Test Cases']/following-sibling::p[1]")
+        text = self.wait.until(EC.visibility_of_element_located(locator)).text
+        return int(text.split()[0])
+
+    def wait_for_test_case_count(self, expected):
+        locator = (By.XPATH, "//h4[normalize-space()='Test Cases']/following-sibling::p[1]")
+        expected_text = f"{expected} test case(s)"
+        self.wait.until(
+            lambda driver: driver.find_element(*locator).text.strip() == expected_text
+        )
+
     def get_created_test_case_text(self, title):
         locator = (By.XPATH, f"//tr[.//th[normalize-space()='{title}']]")
         return self.wait.until(EC.visibility_of_element_located(locator)).text
